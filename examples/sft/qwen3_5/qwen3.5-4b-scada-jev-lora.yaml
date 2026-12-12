@@ -1,0 +1,57 @@
+# SFT — Qwen3.5-4B LoRA that reads SCADA tags of solar and wind plants into a fixed catalogue (measure||entity),
+# in a closed-choice format inspired by Jev (TypeSafe AI): every candidate carries a one-token letter, Z means "none of them",
+# the target is one letter.
+# At inference one forward pass gives the distribution over the candidates (choice / probabilities / confidence):
+# competition/scada/eval/eval_scada_jev.py. Data and code: competition/scada/README.md.
+# The submitted adapter was trained with exactly these settings on one RTX PRO 6000 (Halo 1.3.0 image, SDPA attention),
+# 2,300 optimizer steps in 4,819 s; no row is longer than max_length.
+# Launch: PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True torchrun --nproc_per_node=1 scripts/training/sft.py <this config>
+
+# --- Model ---
+model_name_or_path: Qwen/Qwen3.5-4B
+text_only_model: true
+
+# --- Dataset ---
+# 46,617 rows in chat format {"messages": [...]}: 40,617 tag families, plant codes and site names replaced
+# (competition/scada/data/anonymize_sites.py), whose target is one letter; and 6,000 self-replay rows, prompts of
+# HuggingFaceH4/ultrachat_200k answered by the base model with thinking off (competition/scada/data/build_replay.py), which keep
+# its general skills.
+dataset:
+- Zurban/scada-tag-reader-train@train
+conversation_field: messages
+
+# --- LoRA ---
+use_peft: true
+lora_r: 32
+lora_alpha: 64
+lora_dropout: 0.05
+lora_target_modules: all-linear
+
+# --- Training ---
+per_device_train_batch_size: 4
+gradient_accumulation_steps: 4        # 16 families per optimizer step
+num_train_epochs: 2.0
+max_steps: 2300                       # 0.79 epoch: about as many tag families as 2,000 steps without replay
+learning_rate: 2.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 50
+seed: 2
+
+# --- Sequence Length & Packing ---
+max_length: 1536                      # prompts with 50 candidates stay under it: no row is dropped
+packing: false
+
+# --- Output ---
+output_dir: checkpoints/qwen3.5-4b-scada-jev-lora
+save_strategy: steps
+save_steps: 1000
+save_total_limit: 2
+
+# --- Logging ---
+logging_steps: 20
+report_to: none
+
+# --- Tokens & chat template ---
+assistant_message_template: "<|im_start|>assistant\n"
+pad_token: <|endoftext|>
+eos_token: <|im_end|>

@@ -1,0 +1,42 @@
+# Embedding fine-tune — Qwen3-Embedding-0.6B on SCADA tag family -> catalogue couple triplets (MNRL with one hard negative).
+# Second path of the ft-hf submission in competition/scada/: the reader is the scored entry, this model ranks the whole catalogue.
+# Launch: python scripts/training/embedding.py <this config> --attn_implementation=sdpa   (one RTX PRO 6000)
+
+# --- Model ---
+model_name_or_path: Qwen/Qwen3-Embedding-0.6B
+
+# --- Dataset ---
+# 36,471 anonymised training families of the reader's training plants: anchor = instruction + tag pattern + examples,
+# positive = the right couple as text, negative = the first wrong couple of a base embedding's ranking.
+dataset: Zurban/scada-tag-embedding-train@train
+test_size: 0.01
+
+# --- Training ---
+per_device_train_batch_size: 64
+per_device_eval_batch_size: 64
+num_train_epochs: 3   # no_duplicates runs out of duplicate-free batches at epoch 2.48 (step 819): repeated couples
+gradient_accumulation_steps: 1
+learning_rate: 2.0e-05
+lr_scheduler_type: cosine
+warmup_steps: 20
+weight_decay: 0.01
+seed: 1   # no effect: the no_duplicates sampler reseeds itself with 0 + epoch, and the model has no dropout
+
+# --- Embedding-specific ---
+loss_type: mnrl
+pooling_mode: lasttoken
+max_length: 256
+batch_sampler: no_duplicates
+dataloader_drop_last: true
+
+# --- Output ---
+output_dir: checkpoints/embedding-qwen3-0.6b-scada
+eval_strategy: steps
+eval_steps: 50
+save_strategy: steps
+save_steps: 50
+save_total_limit: 2
+report_to: none
+
+# --- Logging ---
+logging_steps: 20

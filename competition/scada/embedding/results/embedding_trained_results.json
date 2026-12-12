@@ -1,0 +1,56 @@
+{
+ "model": "/mnt/halo/checkpoints/emb-halo-rtx6000-g1/checkpoint-800",
+ "files": {
+  "/mnt/halo/emb/eval_fresh_unseen_patterns.jsonl": {
+   "families": 1797,
+   "by_techno": {
+    "SOLAR": {
+     "tags": 10432,
+     "recall@1": 0.7252,
+     "recall@5": 0.8602,
+     "excluded_null_truth": 501,
+     "truth_not_in_catalogue": 0,
+     "families": 1276,
+     "recall@1_mean_over_families": 0.7162,
+     "recall@5_mean_over_families": 0.8249
+    },
+    "WIND": {
+     "tags": 996,
+     "recall@1": 0.9578,
+     "recall@5": 0.991,
+     "excluded_null_truth": 48,
+     "truth_not_in_catalogue": 0,
+     "families": 131,
+     "recall@1_mean_over_families": 0.9073,
+     "recall@5_mean_over_families": 0.9771
+    }
+   }
+  },
+  "/mnt/halo/emb/eval_fresh_all.jsonl": {
+   "families": 5048,
+   "by_techno": {
+    "SOLAR": {
+     "tags": 48827,
+     "recall@1": 0.9125,
+     "recall@5": 0.9655,
+     "excluded_null_truth": 1717,
+     "truth_not_in_catalogue": 0,
+     "families": 3054,
+     "recall@1_mean_over_families": 0.8735,
+     "recall@5_mean_over_families": 0.9255
+    },
+    "WIND": {
+     "tags": 10142,
+     "recall@1": 0.9548,
+     "recall@5": 0.9991,
+     "excluded_null_truth": 1549,
+     "truth_not_in_catalogue": 0,
+     "families": 1197,
+     "recall@1_mean_over_families": 0.9573,
+     "recall@5_mean_over_families": 0.9975
+    }
+   }
+  }
+ },
+ "seconds": 10
+}

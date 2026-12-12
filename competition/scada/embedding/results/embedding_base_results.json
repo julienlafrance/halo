@@ -1,0 +1,56 @@
+{
+ "model": "Qwen/Qwen3-Embedding-0.6B",
+ "files": {
+  "/mnt/halo/emb/eval_fresh_unseen_patterns.jsonl": {
+   "families": 1797,
+   "by_techno": {
+    "SOLAR": {
+     "tags": 10432,
+     "recall@1": 0.0246,
+     "recall@5": 0.048,
+     "excluded_null_truth": 501,
+     "truth_not_in_catalogue": 0,
+     "families": 1276,
+     "recall@1_mean_over_families": 0.0478,
+     "recall@5_mean_over_families": 0.1245
+    },
+    "WIND": {
+     "tags": 996,
+     "recall@1": 0.4197,
+     "recall@5": 0.7871,
+     "excluded_null_truth": 48,
+     "truth_not_in_catalogue": 0,
+     "families": 131,
+     "recall@1_mean_over_families": 0.4046,
+     "recall@5_mean_over_families": 0.8015
+    }
+   }
+  },
+  "/mnt/halo/emb/eval_fresh_all.jsonl": {
+   "families": 5048,
+   "by_techno": {
+    "SOLAR": {
+     "tags": 48827,
+     "recall@1": 0.0615,
+     "recall@5": 0.224,
+     "excluded_null_truth": 1717,
+     "truth_not_in_catalogue": 0,
+     "families": 3054,
+     "recall@1_mean_over_families": 0.1306,
+     "recall@5_mean_over_families": 0.3029
+    },
+    "WIND": {
+     "tags": 10142,
+     "recall@1": 0.3605,
+     "recall@5": 0.6526,
+     "excluded_null_truth": 1549,
+     "truth_not_in_catalogue": 0,
+     "families": 1197,
+     "recall@1_mean_over_families": 0.3484,
+     "recall@5_mean_over_families": 0.6449
+    }
+   }
+  }
+ },
+ "seconds": 18
+}

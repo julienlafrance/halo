@@ -1,0 +1,46 @@
+{
+ "data": "/mnt/halo/data/v7c/eval_soeurs.jsonl",
+ "model": "Qwen/Qwen3.5-4B",
+ "base": "Qwen/Qwen3.5-4B",
+ "adapter": null,
+ "seed": 1,
+ "families": 824,
+ "seconds": 41,
+ "total": {
+  "tags": 6300,
+  "accuracy": 0.43349,
+  "catalogue_tags": 5549,
+  "catalogue_accuracy": 0.49216,
+  "coverage_at_0.5": 0.39159,
+  "error_at_0.5": 0.45744,
+  "coverage_at_0.9": 0.21476,
+  "error_at_0.9": 0.24031,
+  "coverage_at_0.99": 0.04952,
+  "error_at_0.99": 0.168
+ },
+ "SOLAR": {
+  "tags": 273,
+  "accuracy": 0.18315,
+  "catalogue_tags": 272,
+  "catalogue_accuracy": 0.18382,
+  "coverage_at_0.5": 0.1685,
+  "error_at_0.5": 0.62295,
+  "coverage_at_0.9": 0.04396,
+  "error_at_0.9": 0.0,
+  "coverage_at_0.99": 0.00366,
+  "error_at_0.99": 0.0
+ },
+ "WIND": {
+  "tags": 6027,
+  "accuracy": 0.44483,
+  "catalogue_tags": 5277,
+  "catalogue_accuracy": 0.50805,
+  "coverage_at_0.5": 0.40169,
+  "error_at_0.5": 0.45288,
+  "coverage_at_0.9": 0.2225,
+  "error_at_0.9": 0.24194,
+  "coverage_at_0.99": 0.0516,
+  "error_at_0.99": 0.16845
+ },
+ "metric": 0.43349
+}

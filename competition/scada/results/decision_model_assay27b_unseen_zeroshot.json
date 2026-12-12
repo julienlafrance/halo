@@ -1,0 +1,38 @@
+{
+ "total": {
+  "tags": 11977,
+  "accuracy": 0.28939,
+  "catalogue_tags": 11428,
+  "catalogue_accuracy": 0.29848,
+  "coverage_at_0.5": 0.27094,
+  "error_at_0.5": 0.61738,
+  "coverage_at_0.9": 0.18744,
+  "error_at_0.9": 0.3071,
+  "coverage_at_0.99": 0.00651,
+  "error_at_0.99": 0.0
+ },
+ "SOLAR": {
+  "tags": 10933,
+  "accuracy": 0.22995,
+  "catalogue_tags": 10432,
+  "catalogue_accuracy": 0.2361,
+  "coverage_at_0.5": 0.21037,
+  "error_at_0.5": 0.69169,
+  "coverage_at_0.9": 0.12714,
+  "error_at_0.9": 0.41127,
+  "coverage_at_0.99": 0.0,
+  "error_at_0.99": null
+ },
+ "WIND": {
+  "tags": 1044,
+  "accuracy": 0.91188,
+  "catalogue_tags": 996,
+  "catalogue_accuracy": 0.95181,
+  "coverage_at_0.5": 0.90517,
+  "error_at_0.5": 0.07444,
+  "coverage_at_0.9": 0.81897,
+  "error_at_0.9": 0.0273,
+  "coverage_at_0.99": 0.07471,
+  "error_at_0.99": 0.0
+ }
+}

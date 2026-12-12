@@ -1,0 +1,46 @@
+{
+ "data": "/mnt/halo/data/v7c/eval_soeurs.jsonl",
+ "model": null,
+ "base": "Qwen/Qwen3.5-4B",
+ "adapter": "/mnt/halo/checkpoints/v7r6-halo-rtx6000-g2-2300pas/checkpoint-2300",
+ "seed": 1,
+ "families": 824,
+ "seconds": 65,
+ "total": {
+  "tags": 6300,
+  "accuracy": 0.98603,
+  "catalogue_tags": 5549,
+  "catalogue_accuracy": 0.98594,
+  "coverage_at_0.5": 0.85635,
+  "error_at_0.5": 0.0024,
+  "coverage_at_0.9": 0.80889,
+  "error_at_0.9": 0.00039,
+  "coverage_at_0.99": 0.54111,
+  "error_at_0.99": 0.0
+ },
+ "SOLAR": {
+  "tags": 273,
+  "accuracy": 0.8315,
+  "catalogue_tags": 272,
+  "catalogue_accuracy": 0.83088,
+  "coverage_at_0.5": 0.74725,
+  "error_at_0.5": 0.0,
+  "coverage_at_0.9": 0.68132,
+  "error_at_0.9": 0.0,
+  "coverage_at_0.99": 0.47985,
+  "error_at_0.99": 0.0
+ },
+ "WIND": {
+  "tags": 6027,
+  "accuracy": 0.99303,
+  "catalogue_tags": 5277,
+  "catalogue_accuracy": 0.99394,
+  "coverage_at_0.5": 0.86129,
+  "error_at_0.5": 0.0025,
+  "coverage_at_0.9": 0.81467,
+  "error_at_0.9": 0.00041,
+  "coverage_at_0.99": 0.54389,
+  "error_at_0.99": 0.0
+ },
+ "metric": 0.98603
+}

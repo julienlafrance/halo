@@ -1,0 +1,46 @@
+{
+ "data": "hf://datasets/Zurban/scada-tag-reader-eval/eval_fresh_unseen_patterns.jsonl",
+ "model": "Qwen/Qwen3.5-4B",
+ "base": "Qwen/Qwen3.5-4B",
+ "adapter": null,
+ "seed": 2,
+ "families": 1797,
+ "seconds": 73,
+ "total": {
+  "tags": 11977,
+  "accuracy": 0.17275,
+  "catalogue_tags": 11428,
+  "catalogue_accuracy": 0.17886,
+  "coverage_at_0.5": 0.12733,
+  "error_at_0.5": 0.63306,
+  "coverage_at_0.9": 0.06571,
+  "error_at_0.9": 0.23369,
+  "coverage_at_0.99": 0.02956,
+  "error_at_0.99": 0.00282
+ },
+ "SOLAR": {
+  "tags": 10933,
+  "accuracy": 0.10683,
+  "catalogue_tags": 10432,
+  "catalogue_accuracy": 0.10957,
+  "coverage_at_0.5": 0.05735,
+  "error_at_0.5": 0.80271,
+  "coverage_at_0.9": 0.00814,
+  "error_at_0.9": 0.7129,
+  "coverage_at_0.99": 9e-05,
+  "error_at_0.99": 0.0
+ },
+ "WIND": {
+  "tags": 1044,
+  "accuracy": 0.86303,
+  "catalogue_tags": 996,
+  "catalogue_accuracy": 0.90462,
+  "coverage_at_0.5": 0.86015,
+  "error_at_0.5": 0.0818,
+  "coverage_at_0.9": 0.66858,
+  "error_at_0.9": 0.0265,
+  "coverage_at_0.99": 0.33812,
+  "error_at_0.99": 0.00282
+ },
+ "metric": 0.17275
+}

@@ -1,0 +1,46 @@
+{
+ "data": "/mnt/halo/data/v7c/eval_fresh_all.jsonl",
+ "model": "Qwen/Qwen3.5-4B",
+ "base": "Qwen/Qwen3.5-4B",
+ "adapter": null,
+ "seed": 1,
+ "families": 5048,
+ "seconds": 211,
+ "total": {
+  "tags": 62235,
+  "accuracy": 0.36979,
+  "catalogue_tags": 58969,
+  "catalogue_accuracy": 0.3892,
+  "coverage_at_0.5": 0.30753,
+  "error_at_0.5": 0.473,
+  "coverage_at_0.9": 0.14985,
+  "error_at_0.9": 0.18408,
+  "coverage_at_0.99": 0.02682,
+  "error_at_0.99": 0.05117
+ },
+ "SOLAR": {
+  "tags": 50544,
+  "accuracy": 0.32827,
+  "catalogue_tags": 48827,
+  "catalogue_accuracy": 0.33887,
+  "coverage_at_0.5": 0.25855,
+  "error_at_0.5": 0.51661,
+  "coverage_at_0.9": 0.10664,
+  "error_at_0.9": 0.21153,
+  "coverage_at_0.99": 0.00586,
+  "error_at_0.99": 0.02632
+ },
+ "WIND": {
+  "tags": 11691,
+  "accuracy": 0.54931,
+  "catalogue_tags": 10142,
+  "catalogue_accuracy": 0.63153,
+  "coverage_at_0.5": 0.51929,
+  "error_at_0.5": 0.34601,
+  "coverage_at_0.9": 0.33667,
+  "error_at_0.9": 0.14323,
+  "coverage_at_0.99": 0.11744,
+  "error_at_0.99": 0.05636
+ },
+ "metric": 0.36979
+}

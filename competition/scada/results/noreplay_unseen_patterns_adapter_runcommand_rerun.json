@@ -1,0 +1,46 @@
+{
+ "data": "hf://datasets/Zurban/scada-tag-reader-eval/eval_fresh_unseen_patterns.jsonl",
+ "model": "/mnt/halo/checkpoints/repetition-run-command",
+ "base": "Qwen/Qwen3.5-4B",
+ "adapter": "/mnt/halo/checkpoints/repetition-run-command",
+ "seed": 1,
+ "families": 1797,
+ "seconds": 164,
+ "total": {
+  "tags": 11977,
+  "accuracy": 0.76772,
+  "catalogue_tags": 11428,
+  "catalogue_accuracy": 0.76339,
+  "coverage_at_0.5": 0.7203,
+  "error_at_0.5": 0.05187,
+  "coverage_at_0.9": 0.61075,
+  "error_at_0.9": 0.02804,
+  "coverage_at_0.99": 0.436,
+  "error_at_0.99": 0.03009
+ },
+ "SOLAR": {
+  "tags": 10933,
+  "accuracy": 0.74947,
+  "catalogue_tags": 10432,
+  "catalogue_accuracy": 0.74406,
+  "coverage_at_0.5": 0.70109,
+  "error_at_0.5": 0.05475,
+  "coverage_at_0.9": 0.58401,
+  "error_at_0.9": 0.02934,
+  "coverage_at_0.99": 0.40227,
+  "error_at_0.99": 0.03426
+ },
+ "WIND": {
+  "tags": 1044,
+  "accuracy": 0.95881,
+  "catalogue_tags": 996,
+  "catalogue_accuracy": 0.96586,
+  "coverage_at_0.5": 0.92146,
+  "error_at_0.5": 0.02828,
+  "coverage_at_0.9": 0.8908,
+  "error_at_0.9": 0.01899,
+  "coverage_at_0.99": 0.78927,
+  "error_at_0.99": 0.00723
+ },
+ "metric": 0.76772
+}
